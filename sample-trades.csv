@@ -1,0 +1,6 @@
+symbol,side,quantity,price,tradedAt
+AAPL,buy,10,189.50,2026-06-01
+MSFT,buy,5,412.30,2026-06-02
+TSLA,sell,3,245.10,2026-06-03
+NVDA,buy,8,118.75,2026-06-05
+AAPL,sell,4,193.20,2026-06-10
