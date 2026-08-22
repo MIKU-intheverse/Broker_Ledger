@@ -19,19 +19,17 @@ const UserSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-// Hash the password whenever it is set/changed. Never store plaintext.
-UserSchema.pre('save', async function hashPassword(next) {
-  if (!this.isModified('password')) return next();
+UserSchema.pre('save', async function hashPassword() {
+  if (!this.isModified('password')) return;
+
   const salt = await bcrypt.genSalt(12);
   this.password = await bcrypt.hash(this.password, salt);
-  next();
 });
 
 UserSchema.methods.comparePassword = function comparePassword(candidate) {
   return bcrypt.compare(candidate, this.password);
 };
 
-// Strip sensitive/internal fields whenever a user document is serialized.
 UserSchema.set('toJSON', {
   transform: (_doc, ret) => {
     delete ret.password;
