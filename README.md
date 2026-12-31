@@ -111,15 +111,3 @@ All routes are prefixed `/api`. Routes marked 🔒 require `Authorization: Beare
 ## Design notes
 
 The frontend leans into a trading-floor visual language rather than a generic admin-template look: a near-black navy surface, an amber accent (deliberately not the teal/terracotta defaults), monospace numerals for anything financial, and a decorative scrolling ticker tape as the dashboard's signature element. Green/red are reserved for actual buy/sell and gain/loss semantics, not decoration.
-
-## Known limitations / what I'd add next
-
-- JWTs are stored in `localStorage`, which is simple but vulnerable to XSS; a production version would use an httpOnly cookie plus CSRF protection instead.
-- No refresh-token flow — sessions just expire when the JWT does (24h by default).
-- No role-based restriction beyond `broker`/`admin` on the schema; there's no admin UI yet that uses the distinction.
-- Charting is a single bar chart off aggregated volume; a real OHLC/candlestick view would need a market-data source, which is out of scope here since this app manages a broker's own client trades rather than live market feeds.
-- No pagination on clients/trades lists — fine at demo scale, would need it before real usage.
-
-## License
-
-MIT
