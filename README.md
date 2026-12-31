@@ -4,10 +4,6 @@ A full-stack dashboard for brokers to manage clients and track trades: register/
 
 **Stack:** React + TypeScript (Vite, Tailwind CSS v4) on the frontend, Node.js + Express + MongoDB (Mongoose) on the backend, JWT auth with bcrypt-hashed passwords.
 
-## Why this project
-
-This is a rebuild of an earlier trading-dashboard project of mine, redone with production-hygiene practices that the original lacked: no secrets committed to the repo, hashed passwords, consistently enforced auth on protected routes, validated input, and automated tests. See [`SECURITY_NOTES.md`](./SECURITY_NOTES.md) for a direct list of what changed and why.
-
 ## Features
 
 - **Auth** — register/login with JWT; passwords hashed with bcrypt (12 rounds); protected API routes verify the token server-side, not just hide UI in the frontend.
