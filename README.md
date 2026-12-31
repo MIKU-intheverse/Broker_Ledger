@@ -1,4 +1,4 @@
-# BrokerDash
+# Broker_Ledger
 
 A full-stack dashboard for brokers to manage clients and track trades: register/log in, add clients, log trades one at a time or import them in bulk from a CSV, and see portfolio activity summarized on a dashboard.
 
